@@ -22,7 +22,11 @@ public class HotelManage {
     //displayHotels
     public void displayHotels(){
         System.out.println("---------------------------");
-        hotels.stream().forEach(System.out::println);
+        hotels.forEach(System.out::println);
+        hotels.forEach(System.out::println);
         System.out.println("---------------------------");
+    }
+    public int hotelCount(){
+        return hotels.size();
     }
 }
