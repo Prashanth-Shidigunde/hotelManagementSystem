@@ -70,4 +70,20 @@ class HotelManageTest {
         String res= system.cheapestHotel1("20260626","20260627");
         assertEquals("Bridgewood 200",res);
     }
+    @Test
+    public void givenHotels_WhenFindingTopRatedHotel_ShouldReturnRidgewood() {
+
+        HotelManage system = new HotelManage();
+
+        system.hotels.add(new Hotel("Lakewood",  110, 90));
+
+        system.hotels.add(new Hotel("Bridgewood",  160, 60));
+
+        system.hotels.add(new Hotel("Ridgewood", 220, 150));
+        system.addRatings(3,4,5);
+        String result = system.topRatedHotel("20260622", "20260623", "20260624");
+
+
+        assertEquals("Ridgewood, Rating: 5 & Total Rates $660", result);
+    }
 }
