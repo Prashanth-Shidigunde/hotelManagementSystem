@@ -133,10 +133,11 @@ public class HotelManage {
     }
     //ability to add ratings to each hotel
     public boolean addRatings(String hotelName,int rating){
-        for(Hotel hotel:hotels)
-        if(hotel.getHotelName().equalsIgnoreCase(hotelName)){
-            hotel.setRating(rating);
-            return true;
+        for(Hotel hotel:hotels) {
+            if (hotel.getHotelName().equalsIgnoreCase(hotelName)) {
+                hotel.setRating(rating);
+                return true;
+            }
         }
         return false;
     }
@@ -194,7 +195,7 @@ public class HotelManage {
             return "No Hotels Available";
         }
 
-        Hotel hotel = topRatedHotels.get(0);
+        Hotel hotel = topRatedHotels.getFirst();
 
         return hotel.getHotelName()
                 + ", Rating: "
