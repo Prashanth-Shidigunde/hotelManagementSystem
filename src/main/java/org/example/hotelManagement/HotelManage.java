@@ -94,16 +94,15 @@ public class HotelManage {
             System.out.println("No hotel addes");
             return null;
         }
-        String combine="";
         if (cheapestHotels.size() == 1) {
 
-            Hotel hotel = cheapestHotels.get(0);
+            Hotel hotel = cheapestHotels.getFirst();
 
             return hotel.getHotelName()+" "+minCost;
 
         }
 
-        Hotel bestRatedHotel = cheapestHotels.get(0);
+        Hotel bestRatedHotel = cheapestHotels.getFirst();
 
         for (Hotel hotel : cheapestHotels) {
 
@@ -138,7 +137,7 @@ public class HotelManage {
         for(int rate:ratings){
             hotels.get(i++).setRating(rate);
         }
-        if(hotels.  get(0).getRating()==0){
+        if(hotels.getFirst().getRating()==0){
             return false;
         }
         return true;
