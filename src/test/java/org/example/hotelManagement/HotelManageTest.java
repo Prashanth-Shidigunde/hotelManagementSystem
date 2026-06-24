@@ -175,4 +175,32 @@ class HotelManageTest {
                 "Ridgewood, Rating: 5 and Total Rates: $140",
                 result);
     }
+    @Test
+    public void givenWrongCustomerType_ShouldThrowException() {
+        HotelManage system = new HotelManage();
+
+        system.hotels.add(
+                new Hotel("Lakewood", 110, 90));
+
+        system.hotels.add(
+                new Hotel("Bridgewood", 160, 60));
+
+        system.hotels.add(
+                new Hotel("Ridgewood", 220, 150));
+
+        system.addRatings("Lakewood", 3);
+        system.addRatings("Bridgewood", 4);
+        system.addRatings("Ridgewood", 5);
+
+        system.addRewardRates("Lakewood", 80, 80);
+        system.addRewardRates("Bridgewood", 110, 50);
+        system.addRewardRates("Ridgewood", 100, 40);
+
+
+        assertThrows(
+                HotelReservationException.class,
+                () -> system.cheapestBestRatedHotelUsingStreams(
+                        "VIP",
+                        "20200911"));
+    }
 }
