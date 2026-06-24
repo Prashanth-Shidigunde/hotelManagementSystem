@@ -104,7 +104,7 @@ class HotelManageTest {
 
         assertTrue(result);
 
-        Hotel hotel = system.hotels.get(0);
+        Hotel hotel = system.hotels.getFirst();
 
         assertEquals(80, hotel.getRewardWeekDayRate());
         assertEquals(80, hotel.getRewardWeekendRate());
