@@ -63,6 +63,7 @@ public class HotelManage {
         }
         return combine+ " " + minCost;
     }
+
     //able to add weekend and weekdays rate
     public boolean addWeekendAndWeekdaysRate(String hotelName,
                                              int weekdayRate,
@@ -80,6 +81,17 @@ public class HotelManage {
         }
 
         return false;
+    }
+    //ability to add ratings to each hotel
+    public boolean addRatings(int... ratings){
+        int i=0;
+        for(int rate:ratings){
+            hotels.get(i++).setRating(rate);
+        }
+        if(hotels.get(0).getRating()==0){
+            return false;
+        }
+        return true;
     }
     //displayHotels
     public void displayHotels(){

@@ -13,7 +13,7 @@ public class Main {
         HotelManage hotel=new HotelManage();
         boolean check=true;
         while(check){
-            System.out.println("1. add Hotel\n2.getCheapestHotel\n3.change rates in exisiting hotels\n4.display Hotels");
+            System.out.println("1. add Hotel\n2.getCheapestHotel\n3.change rates in exisiting hotels\n4. add rating to hotel\n5.display Hotels");
             int select = sc.nextInt();
             switch(select){
                 case 1:hotel.addHotel();
@@ -25,9 +25,11 @@ public class Main {
                         System.out.println("MinHotel is="+hotel.cheapestHotel("20260622","20260623","20260624"));
                         break;
                 case 3:System.out.println("Enter hotelName and weekday and weekendRate");
-                    System.out.println(hotel.addWeekendAndWeekdaysRate("Lakewood",110,90));
-                    break;
-                case 4:hotel.displayHotels();
+                       System.out.println(hotel.addWeekendAndWeekdaysRate("Lakewood",110,90));
+                       break;
+                case 4:System.out.println("added successfully"+hotel.addRatings());
+                        break;
+                case 5:hotel.displayHotels();
                         break;
                 default:check=false;
             }
