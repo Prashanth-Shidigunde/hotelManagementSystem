@@ -39,7 +39,7 @@ class HotelManageTest {
         HotelManage system=new HotelManage();
         system.hotels.add(new Hotel("Lakewood", 110, 90));
         system.addWeekendAndWeekdaysRate("Lakewood",150,110);
-        assertEquals(150,system.hotels.get(0).getRegularWeekDayRate());
+        assertEquals(150,system.hotels.getFirst().getRegularWeekDayRate());
     }
     @Test
     public void testWithweekendandweekdays(){
