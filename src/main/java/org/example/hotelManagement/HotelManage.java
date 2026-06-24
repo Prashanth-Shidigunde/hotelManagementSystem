@@ -142,6 +142,69 @@ public class HotelManage {
         }
         return true;
     }
+    //UC7 ability find best rated Hotel Regardless Price
+    public String topRatedHotel(String... days) {
+
+        int topRate = Integer.MIN_VALUE;
+        int bestCost = 0;
+
+        ArrayList<Hotel> topRatedHotels = new ArrayList<>();
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("yyyyMMdd");
+
+        for (Hotel hotel : hotels) {
+
+            int totalAmount = 0;
+
+            for (String day : days) {
+
+                LocalDate date =
+                        LocalDate.parse(day, formatter);
+
+                DayOfWeek dayOfWeek =
+                        date.getDayOfWeek();
+
+                if (dayOfWeek == DayOfWeek.SATURDAY ||
+                        dayOfWeek == DayOfWeek.SUNDAY) {
+
+                    totalAmount += hotel.getRegularWeekendRate();
+
+                } else {
+
+                    totalAmount += hotel.getRegularWeekDayRate();
+                }
+            }
+
+            int rate = hotel.getRating();
+
+            if (rate > topRate) {
+
+                topRate = rate;
+                bestCost = totalAmount;
+
+                topRatedHotels.clear();
+                topRatedHotels.add(hotel);
+
+            } else if (rate == topRate) {
+
+                topRatedHotels.add(hotel);
+            }
+        }
+
+        if (topRatedHotels.isEmpty()) {
+            return "No Hotels Available";
+        }
+
+        Hotel hotel = topRatedHotels.get(0);
+
+        return hotel.getHotelName()
+                + ", Rating: "
+                + hotel.getRating()
+                + " & Total Rates $"
+                + bestCost;
+    }
+
     //displayHotels
     public void displayHotels(){
         System.out.println("---------------------------");
