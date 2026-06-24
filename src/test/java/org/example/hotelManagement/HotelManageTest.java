@@ -203,4 +203,32 @@ class HotelManageTest {
                         "VIP",
                         "20200911"));
     }
+    @Test
+    public void givenRegularCustomer_WhenFindingCheapestBestRatedHotelUsingStreams_ShouldReturnBridgewood()
+            throws HotelReservationException {
+
+        HotelManage system = new HotelManage();
+
+        system.hotels.add(
+                new Hotel("Lakewood", 110, 90));
+
+        system.hotels.add(
+                new Hotel("Bridgewood", 150, 50));
+
+        system.hotels.add(
+                new Hotel("Ridgewood", 220, 150));
+
+        system.addRatings("Lakewood", 3);
+        system.addRatings("Bridgewood", 4);
+        system.addRatings("Ridgewood", 5);
+
+        String result =
+                system.cheapestBestRatedHotelForRegularCustomerUsingStreams(
+                        "20200911",
+                        "20200912");
+
+        assertEquals(
+                "Bridgewood, Rating: 4 and Total Rates: $200",
+                result);
+    }
 }

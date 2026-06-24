@@ -402,6 +402,68 @@ public class HotelManage {
 
         return totalCost;
     }
+    //UC12 - cheapest best rated Hotel
+    public String cheapestBestRatedHotelForRegularCustomerUsingStreams(
+            String... dates)
+            throws HotelReservationException {
+
+        Hotel bestHotel = hotels.stream()
+                .min((h1, h2) -> {
+
+                    int cost1 =
+                            calculateRegularCost(h1, dates);
+
+                    int cost2 =
+                            calculateRegularCost(h2, dates);
+
+                    if (cost1 != cost2) {
+                        return Integer.compare(cost1, cost2);
+                    }
+
+                    return Integer.compare(
+                            h2.getRating(),
+                            h1.getRating());
+                })
+                .orElseThrow(() ->
+                        new HotelReservationException(
+                                "No Hotels Available"));
+
+        int totalCost =
+                calculateRegularCost(bestHotel, dates);
+
+        return bestHotel.getHotelName()
+                + ", Rating: "
+                + bestHotel.getRating()
+                + " and Total Rates: $"
+                + totalCost;
+    }
+    private int calculateRegularCost(
+            Hotel hotel,
+            String... dates) {
+
+        int totalCost = 0;
+
+        try {
+
+            for (String day : dates) {
+
+                LocalDate date = validateDate(day);
+
+                boolean weekend =
+                        date.getDayOfWeek() == DayOfWeek.SATURDAY ||
+                                date.getDayOfWeek() == DayOfWeek.SUNDAY;
+
+                totalCost += weekend
+                        ? hotel.getRegularWeekendRate()
+                        : hotel.getRegularWeekDayRate();
+            }
+
+        } catch (HotelReservationException e) {
+            throw new RuntimeException(e);
+        }
+
+        return totalCost;
+    }
     public int hotelCount(){
         return hotels.size();
     }
