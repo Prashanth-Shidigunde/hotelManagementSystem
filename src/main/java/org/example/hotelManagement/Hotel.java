@@ -14,6 +14,15 @@ public class Hotel {
         this.regularWeekendRate = regularWeekendRate;
     }
 
+    public Hotel(String hotelName, int rating, int regularWeekDayRate, int regularWeekendRate, int rewardWeekDayRate, int rewardWeekendRate) {
+        this.hotelName = hotelName;
+        this.regularWeekDayRate = regularWeekDayRate;
+        this.regularWeekendRate = regularWeekendRate;
+        this.rewardWeekDayRate = rewardWeekDayRate;
+        this.rewardWeekendRate = rewardWeekendRate;
+        this.rating = rating;
+    }
+
     public int getRewardWeekDayRate() {
         return rewardWeekDayRate;
     }

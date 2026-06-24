@@ -109,4 +109,37 @@ class HotelManageTest {
         assertEquals(80, hotel.getRewardWeekDayRate());
         assertEquals(80, hotel.getRewardWeekendRate());
     }
+    @Test
+    public void givenRewardCustomer_WhenFindingCheapestBestRatedHotel_ShouldReturnRidgewood()
+            throws HotelReservationException {
+
+        HotelManage system = new HotelManage();
+
+        system.hotels.add(
+                new Hotel("Lakewood",110,90));
+
+        system.hotels.add(
+                new Hotel("Bridgewood",160,60));
+
+        system.hotels.add(
+                new Hotel("Ridgewood",220,150));
+
+        system.addRatings("Lakewood",3);
+        system.addRatings("Bridgewood",4);
+        system.addRatings("Ridgewood",5);
+
+        system.addRewardRates("Lakewood",80,80);
+        system.addRewardRates("Bridgewood",110,50);
+        system.addRewardRates("Ridgewood",100,40);
+
+        String result =
+                system.cheapestBestRatedHotel(
+                        "REWARD",
+                        "20200911",
+                        "20200912");
+
+        assertEquals(
+                "Ridgewood, Rating: 5 and Total Rates: $140",
+                result);
+    }
 }

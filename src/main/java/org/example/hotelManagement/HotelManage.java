@@ -224,6 +224,103 @@ public class HotelManage {
         hotels.forEach(System.out::println);
         System.out.println("---------------------------");
     }
+    //Validate Customer
+    public CustomerType validateCustomerType(
+            String customerType)
+            throws HotelReservationException {
+
+        try {
+            return CustomerType.valueOf(
+                    customerType.toUpperCase());
+        }
+        catch (IllegalArgumentException e) {
+
+            throw new HotelReservationException(
+                    "Invalid Customer Type");
+        }
+    }
+    //UC9 find best rated Hotel
+    public String cheapestBestRatedHotel(
+            String customerType,
+            String... dates)
+            throws HotelReservationException {
+
+        CustomerType type =
+                CustomerType.valueOf(
+                        customerType.toUpperCase());
+
+        Hotel bestHotel = null;
+
+        int minCost = Integer.MAX_VALUE;
+
+        for (Hotel hotel : hotels) {
+
+            int totalCost = 0;
+
+            for (String day : dates) {
+
+                LocalDate date = validateDate(day);
+
+                boolean weekend =
+                        date.getDayOfWeek() ==
+                                DayOfWeek.SATURDAY ||
+                                date.getDayOfWeek() ==
+                                        DayOfWeek.SUNDAY;
+
+                if (type == CustomerType.REWARD) {
+
+                    totalCost += weekend
+                            ? hotel.getRewardWeekendRate()
+                            : hotel.getRewardWeekDayRate();
+
+                } else {
+
+                    totalCost += weekend
+                            ? hotel.getRegularWeekendRate()
+                            : hotel.getRegularWeekDayRate();
+                }
+            }
+
+            if (totalCost < minCost) {
+
+                minCost = totalCost;
+                bestHotel = hotel;
+
+            } else if (totalCost == minCost &&
+                    hotel.getRating() >
+                            bestHotel.getRating()) {
+
+                bestHotel = hotel;
+            }
+        }
+
+        if (bestHotel == null) {
+            return "No Hotels Available";
+        }
+
+        return bestHotel.getHotelName()
+                + ", Rating: "
+                + bestHotel.getRating()
+                + " and Total Rates: $"
+                + minCost;
+    }
+    //validate date
+    private LocalDate validateDate(String date)
+            throws HotelReservationException {
+
+        try {
+
+            DateTimeFormatter formatter =
+                    DateTimeFormatter.ofPattern("yyyyMMdd");
+
+            return LocalDate.parse(date, formatter);
+
+        } catch (Exception e) {
+
+            throw new HotelReservationException(
+                    "Date Format Not Supported");
+        }
+    }
     public int hotelCount(){
         return hotels.size();
     }
