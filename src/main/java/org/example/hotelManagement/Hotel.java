@@ -1,0 +1,30 @@
+package org.example.hotelManagement;
+
+public class Hotel {
+    private String hotelName;
+    private int regularWeekDayRate;
+    private int regularWeekendRate;
+
+    public Hotel(String hotelName, int regularWeekDayRate, int regularWeekendRate   ) {
+        this.hotelName = hotelName;
+        this.regularWeekDayRate = regularWeekDayRate;
+        this.regularWeekendRate = regularWeekendRate;
+    }
+
+    public int getRegularWeekDayRate() {
+        return regularWeekDayRate;
+    }
+
+    public String getHotelName() {
+        return hotelName;
+    }
+
+    public int getRegularWeekendRate() {
+        return regularWeekendRate;
+    }
+
+    @Override
+    public String toString() {
+        return "HotelName : "+hotelName+"\nRegularWeekDayRate : "+regularWeekDayRate+"\nRegularWeekDayRate"+regularWeekendRate;
+    }
+}
