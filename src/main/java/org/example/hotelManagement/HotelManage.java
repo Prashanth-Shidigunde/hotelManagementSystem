@@ -52,6 +52,24 @@ public class HotelManage {
         }
         return minHotel.getHotelName()+" "+minCost;
     }
+    //able to add weekend and weekdays rate
+    public boolean addWeekendAndWeekdaysRate(String hotelName,
+                                             int weekdayRate,
+                                             int weekendRate) {
+
+        for (Hotel hotel : hotels) {
+
+            if (hotel.getHotelName().equalsIgnoreCase(hotelName)) {
+
+                hotel.setRegularWeekDayRate(weekdayRate);
+                hotel.setRegularWeekendRate(weekendRate);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
     //displayHotels
     public void displayHotels(){
         System.out.println("---------------------------");

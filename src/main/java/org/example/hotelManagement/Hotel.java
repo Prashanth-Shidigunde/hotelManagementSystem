@@ -11,6 +11,14 @@ public class Hotel {
         this.regularWeekendRate = regularWeekendRate;
     }
 
+    public void setRegularWeekDayRate(int regularWeekDayRate) {
+        this.regularWeekDayRate = regularWeekDayRate;
+    }
+
+    public void setRegularWeekendRate(int regularWeekendRate) {
+        this.regularWeekendRate = regularWeekendRate;
+    }
+
     public int getRegularWeekDayRate() {
         return regularWeekDayRate;
     }
