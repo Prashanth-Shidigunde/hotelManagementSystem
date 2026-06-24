@@ -322,6 +322,86 @@ public class HotelManage {
                     "Date Format Not Supported");
         }
     }
+    //UC11 using REGULAREXPRESSION jAVA8
+    private void validateDateRegex(String date)
+            throws HotelReservationException {
+
+        if (!date.matches("\\d{8}")) {
+            throw new HotelReservationException(
+                    "Date Format Not Supported");
+        }
+    }
+    //UC11 using java streams
+    public String cheapestBestRatedHotelUsingStreams(
+            String customerType,
+            String... dates)
+            throws HotelReservationException {
+
+        validateCustomerType(customerType);
+
+        Hotel bestHotel = hotels.stream()
+                .min((h1, h2) -> {
+
+                    int cost1 =
+                            calculateRewardCost(h1, dates);
+
+                    int cost2 =
+                            calculateRewardCost(h2, dates);
+
+                    if (cost1 != cost2) {
+                        return Integer.compare(cost1, cost2);
+                    }
+
+                    return Integer.compare(
+                            h2.getRating(),
+                            h1.getRating());
+                })
+                .orElseThrow(() ->
+                        new HotelReservationException(
+                                "No Hotels Available"));
+
+        int totalCost =
+                calculateRewardCost(bestHotel, dates);
+
+        return bestHotel.getHotelName()
+                + ", Rating: "
+                + bestHotel.getRating()
+                + " and Total Rates: $"
+                + totalCost;
+    }
+    //UC11 helper Method
+    private int calculateRewardCost(
+            Hotel hotel,
+            String... dates) {
+
+        int totalCost = 0;
+
+        try {
+
+            for (String day : dates) {
+
+                LocalDate date =
+                        validateDate(day);
+
+                boolean weekend =
+                        date.getDayOfWeek() ==
+                                DayOfWeek.SATURDAY
+                                ||
+                                date.getDayOfWeek() ==
+                                        DayOfWeek.SUNDAY;
+
+                totalCost += weekend
+                        ? hotel.getRewardWeekendRate()
+                        : hotel.getRewardWeekDayRate();
+            }
+
+        } catch (HotelReservationException e) {
+
+            throw new RuntimeException(e);
+        }
+
+        return totalCost;
+    }
     public int hotelCount(){
         return hotels.size();
     }
