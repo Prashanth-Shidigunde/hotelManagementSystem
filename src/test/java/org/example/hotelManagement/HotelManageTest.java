@@ -59,7 +59,15 @@ class HotelManageTest {
         system.hotels.add(new Hotel("Ridgewood", 220, 150));
         system.addRatings(3,4,5);
         assertEquals(4,system.hotels.get(1).getRating());
-
-
+    }
+    @Test
+    public void testWithweekendandweekdays1(){
+        HotelManage system=new HotelManage();
+        system.hotels.add(new Hotel("Lakewood", 110, 90));
+        system.hotels.add(new Hotel("Bridgewood", 160, 40));
+        system.hotels.add(new Hotel("Ridgewood", 220, 150));
+        system.addRatings(3,4,5);
+        String res= system.cheapestHotel1("20260626","20260627");
+        assertEquals("Bridgewood 200",res);
     }
 }

@@ -63,6 +63,56 @@ public class HotelManage {
         }
         return combine+ " " + minCost;
     }
+    //UC6 based on rating if same hotels come
+    public String cheapestHotel1(String... days) {
+        ArrayList<String> dayList = new ArrayList<>(Arrays.asList(days));
+        int minCost = Integer.MAX_VALUE;
+        ArrayList<Hotel> cheapestHotels= new ArrayList<Hotel>();
+        for (Hotel hotel : hotels) {
+            int totalAmount = 0;
+            for (String day : dayList) {
+                DateTimeFormatter dateInput = DateTimeFormatter.ofPattern("yyyyMMdd");
+                LocalDate date = LocalDate.parse(day, dateInput);
+                DayOfWeek dayOfWeek = date.getDayOfWeek();
+                if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
+                    totalAmount += hotel.getRegularWeekendRate();
+                } else {
+                    totalAmount += hotel.getRegularWeekDayRate();
+                }
+            }
+            if (totalAmount < minCost) {
+                minCost = totalAmount;
+                cheapestHotels.clear();
+                cheapestHotels.add(hotel);
+            }
+            else if (totalAmount == minCost) {
+                cheapestHotels.add(hotel);
+            }
+
+        }
+        if (cheapestHotels.isEmpty()) {
+            System.out.println("No hotel addes");
+            return null;
+        }
+        String combine="";
+        if (cheapestHotels.size() == 1) {
+
+            Hotel hotel = cheapestHotels.get(0);
+
+            return hotel.getHotelName()+" "+minCost;
+
+        }
+
+        Hotel bestRatedHotel = cheapestHotels.get(0);
+
+        for (Hotel hotel : cheapestHotels) {
+
+            if (hotel.getRating() > bestRatedHotel.getRating()) {
+                bestRatedHotel = hotel;
+            }
+        }
+        return bestRatedHotel.getHotelName()+ " " + minCost;
+    }
 
     //able to add weekend and weekdays rate
     public boolean addWeekendAndWeekdaysRate(String hotelName,
@@ -88,7 +138,7 @@ public class HotelManage {
         for(int rate:ratings){
             hotels.get(i++).setRating(rate);
         }
-        if(hotels.get(0).getRating()==0){
+        if(hotels.  get(0).getRating()==0){
             return false;
         }
         return true;
