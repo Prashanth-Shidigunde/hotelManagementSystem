@@ -4,12 +4,30 @@ public class Hotel {
     private String hotelName;
     private int regularWeekDayRate;
     private int regularWeekendRate;
+    private int rewardWeekDayRate;
+    private int rewardWeekendRate;
     private int rating;
 
     public Hotel(String hotelName, int regularWeekDayRate, int regularWeekendRate   ) {
         this.hotelName = hotelName;
         this.regularWeekDayRate = regularWeekDayRate;
         this.regularWeekendRate = regularWeekendRate;
+    }
+
+    public int getRewardWeekDayRate() {
+        return rewardWeekDayRate;
+    }
+
+    public void setRewardWeekDayRate(int rewardWeekDayRate) {
+        this.rewardWeekDayRate = rewardWeekDayRate;
+    }
+
+    public int getRewardWeekendRate() {
+        return rewardWeekendRate;
+    }
+
+    public void setRewardWeekendRate(int rewardWeekendRate) {
+        this.rewardWeekendRate = rewardWeekendRate;
     }
 
     public void setRating(int rating) {

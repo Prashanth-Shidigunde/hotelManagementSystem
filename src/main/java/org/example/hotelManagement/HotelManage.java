@@ -132,15 +132,13 @@ public class HotelManage {
         return false;
     }
     //ability to add ratings to each hotel
-    public boolean addRatings(int... ratings){
-        int i=0;
-        for(int rate:ratings){
-            hotels.get(i++).setRating(rate);
+    public boolean addRatings(String hotelName,int rating){
+        for(Hotel hotel:hotels)
+        if(hotel.getHotelName().equalsIgnoreCase(hotelName)){
+            hotel.setRating(rating);
+            return true;
         }
-        if(hotels.getFirst().getRating()==0){
-            return false;
-        }
-        return true;
+        return false;
     }
     //UC7 ability find best rated Hotel Regardless Price
     public String topRatedHotel(String... days) {
@@ -203,6 +201,20 @@ public class HotelManage {
                 + hotel.getRating()
                 + " & Total Rates $"
                 + bestCost;
+    }
+    //UC9 ability to add reward rate
+    public boolean addRewardRates(String hotelName,int rewardWeekDayRate,int rewardWeekendRate) {
+
+        for (Hotel hotel : hotels) {
+
+            if (hotel.getHotelName().equalsIgnoreCase(hotelName)) {
+
+                hotel.setRewardWeekDayRate(rewardWeekDayRate);
+                hotel.setRewardWeekendRate(rewardWeekendRate);
+                return true;
+            }
+        }
+        return false;
     }
 
     //displayHotels
