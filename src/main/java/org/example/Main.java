@@ -13,12 +13,18 @@ public class Main {
         HotelManage hotel=new HotelManage();
         boolean check=true;
         while(check){
-            System.out.println("1. add Hotel\n2.display Hotels");
+            System.out.println("1. add Hotel\n2.getCheapestHotel\n3.display Hotels");
             int select = sc.nextInt();
             switch(select){
                 case 1:hotel.addHotel();
                         break;
-                case 2:hotel.displayHotels();
+                case 2:System.out.println("enter three days in yyyymmdd formate");
+//                        String day1=sc.nextLine();
+//                        String day2=sc.nextLine();
+//                        String day3=sc.nextLine();
+                        System.out.println("MinHotel is="+hotel.cheapestHotel("20260622","20260623","20260624"));
+                        break;
+                case 3:hotel.displayHotels();
                         break;
                 default:check=false;
             }

@@ -1,0 +1,38 @@
+package org.example.hotelManagement;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class HotelManageTest {
+    @Test
+    public void givenHotel_WhenAdded_ShouldIncreaseCount() {
+
+        HotelManage system = new HotelManage();
+
+        system.hotels.add(new Hotel("Lakewood", 110, 90));
+
+        assertEquals(1, system.hotelCount());
+    }
+    @Test
+    public void ReturnCheapestHotelByDate(){
+        HotelManage system=new HotelManage();
+        system.hotels.add(new Hotel("Lakewood", 110, 90));
+        system.hotels.add(new Hotel("Bridgewood", 160, 60));
+        system.hotels.add(new Hotel("Ridgewood", 220, 150));
+        String res= system.cheapestHotel("20260622","20260623","20260624");
+        assertEquals("Lakewood 330",res);
+
+    }
+    @Test
+    public void ReturnCheapestHotelByDate1(){
+        HotelManage system=new HotelManage();
+        system.hotels.add(new Hotel("Lakewood", 110, 90));
+        system.hotels.add(new Hotel("Bridgewood", 160, 60));
+        system.hotels.add(new Hotel("Ridgewood", 220, 150));
+        String res= system.cheapestHotel("20260621","20260622","20260623");
+        assertEquals("Lakewood 310",res);
+
+    }
+
+}

@@ -1,6 +1,10 @@
 package org.example.hotelManagement;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class HotelManage {
@@ -18,6 +22,35 @@ public class HotelManage {
         hotels.add(new Hotel(name,rate1,rate2));
         sc.nextLine();
         System.out.println("Succesfully add");
+    }
+    //find cheapest hotel
+    public String cheapestHotel(String... days){
+        ArrayList<String> dayList=new ArrayList<>(Arrays.asList(days));
+        Hotel minHotel=null;
+        int minCost=Integer.MAX_VALUE;
+        for(Hotel hotel:hotels){
+            int totalAmount=0;
+            for(String day:dayList){
+                DateTimeFormatter dateInput = DateTimeFormatter.ofPattern("yyyyMMdd");
+                LocalDate date = LocalDate.parse(day, dateInput);
+                DayOfWeek dayOfWeek=date.getDayOfWeek();
+                if(dayOfWeek==DayOfWeek.SATURDAY || dayOfWeek==DayOfWeek.SUNDAY){
+                    totalAmount+=hotel.getRegularWeekendRate();
+                }
+                else{
+                    totalAmount+=hotel.getRegularWeekDayRate();
+                }
+            }
+            if(totalAmount<minCost){
+                minCost=totalAmount;
+                minHotel=hotel;
+            }
+
+        }
+        if(minHotel==null){
+            System.out.println("No hotel addes");
+        }
+        return minHotel.getHotelName()+" "+minCost;
     }
     //displayHotels
     public void displayHotels(){
