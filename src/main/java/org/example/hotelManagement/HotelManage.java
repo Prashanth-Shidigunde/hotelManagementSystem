@@ -24,33 +24,44 @@ public class HotelManage {
         System.out.println("Succesfully add");
     }
     //find cheapest hotel
-    public String cheapestHotel(String... days){
-        ArrayList<String> dayList=new ArrayList<>(Arrays.asList(days));
-        Hotel minHotel=null;
-        int minCost=Integer.MAX_VALUE;
-        for(Hotel hotel:hotels){
-            int totalAmount=0;
-            for(String day:dayList){
+    public String cheapestHotel(String... days) {
+        ArrayList<String> dayList = new ArrayList<>(Arrays.asList(days));
+        int minCost = Integer.MAX_VALUE;
+        ArrayList<Hotel> cheapestHotels= new ArrayList<Hotel>();
+        for (Hotel hotel : hotels) {
+            int totalAmount = 0;
+            for (String day : dayList) {
                 DateTimeFormatter dateInput = DateTimeFormatter.ofPattern("yyyyMMdd");
                 LocalDate date = LocalDate.parse(day, dateInput);
-                DayOfWeek dayOfWeek=date.getDayOfWeek();
-                if(dayOfWeek==DayOfWeek.SATURDAY || dayOfWeek==DayOfWeek.SUNDAY){
-                    totalAmount+=hotel.getRegularWeekendRate();
-                }
-                else{
-                    totalAmount+=hotel.getRegularWeekDayRate();
+                DayOfWeek dayOfWeek = date.getDayOfWeek();
+                if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
+                    totalAmount += hotel.getRegularWeekendRate();
+                } else {
+                    totalAmount += hotel.getRegularWeekDayRate();
                 }
             }
-            if(totalAmount<minCost){
-                minCost=totalAmount;
-                minHotel=hotel;
+            if (totalAmount < minCost) {
+                minCost = totalAmount;
+                cheapestHotels.clear();
+                cheapestHotels.add(hotel);
+            }
+            else if (totalAmount == minCost) {
+                cheapestHotels.add(hotel);
             }
 
         }
-        if(minHotel==null){
+        if (cheapestHotels.isEmpty()) {
             System.out.println("No hotel addes");
+            return null;
         }
-        return minHotel.getHotelName()+" "+minCost;
+        String combine="";
+        if(cheapestHotels.size()==1){
+            return cheapestHotels.getFirst().getHotelName()+" "+minCost;
+        }
+        for(Hotel cheapest:cheapestHotels){
+            combine+=cheapest.getHotelName()+" ";
+        }
+        return combine+ " " + minCost;
     }
     //able to add weekend and weekdays rate
     public boolean addWeekendAndWeekdaysRate(String hotelName,
